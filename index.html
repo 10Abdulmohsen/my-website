@@ -1,1 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdulmohsen | Portfolio</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Sans+Arabic:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* 1. الألوان والأساسيات */
+:root {
+--bg: #050505; --surface: #0e0e0e; --accent: #00f2ff;
+--text: #e2e8f0; --text-dim: #94a3b8; --border: rgba(255, 255, 255, 0.06);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(--bg); color: var(--text);
+font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+line-height: 1.7; overflow-x: hidden; font-size: 14px;
+}
+.container { width: min(900px, 90%); margin: auto; }
+
+/* 2. الهيدر (ثابت: صاروخ يسار، لغة يمين) */
+header { position: fixed; top: 1rem; left: 0; width: 100%; z-index: 9999; display: flex; justify-content: center; }
+nav {
+background: rgba(14, 14, 14, 0.8); backdrop-filter: blur(12px);
+border: 1px solid var(--border); border-radius: 50px;
+padding: 0.5rem 1.2rem; display: flex; justify-content: space-between; align-items: center;
+width: min(850px, 95%); direction: ltr !important;
+}
+.logo-btn { font-size: 1.2rem; cursor: pointer; border: none; background: none; order: 1; }
+.nav-links { display: flex; gap: 1.2rem; list-style: none; order: 2; }
+.nav-links a { color: var(--text-dim); text-decoration: none; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.nav-links a:hover { color: var(--accent); }
+.lang-btn { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 4px 12px; border-radius: 50px; cursor: pointer; font-size: 0.65rem; font-weight: 600; order: 3; }
+
+/* 3. الأقسام والبطاقات */
+section { padding: 50px 0; border-top: 1px solid var(--border); }
+.hero { padding: 160px 0 60px; text-align: center; border: none; }
+.hero-tag { color: var(--accent); font-size: 0.7rem; font-family: 'JetBrains Mono'; margin-bottom: 0.8rem; letter-spacing: 2px; }
+.hero h1 { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 600; margin-bottom: 1rem; color: #fff; }
+.hero p { color: var(--text-dim); font-size: 0.95rem; max-width: 550px; margin: 0 auto; }
+
+.section-title { font-size: 0.75rem; margin-bottom: 30px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+.card { background: var(--surface); border: 1px solid var(--border); padding: 1.8rem; border-radius: 16px; transition: 0.3s; }
+.card .badge { font-family: 'JetBrains Mono'; font-size: 0.6rem; color: var(--accent); display: block; margin-bottom: 10px; }
+.card h3 { font-size: 1rem; margin-bottom: 0.6rem; color: #fff; }
+.card p { color: var(--text-dim); font-size: 0.85rem; }
+
+/* 4. جدول المرصد التقني (Watchtower) */
+.res-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.res-table td { padding: 1.2rem; border-bottom: 1px solid var(--border); font-size: 0.85rem; color: var(--text-dim); }
+.res-table td strong { color: #fff; font-weight: 600; }
+.res-table td a { color: var(--accent); text-decoration: none; font-size: 1rem; }
+
+/* 5. الفوتر (أيقونات التواصل ثابتة) */
+footer { padding: 40px 0 20px; text-align: center; border-top: 1px solid var(--border); }
+.social-links { display: flex; justify-content: center; gap: 25px; margin-bottom: 20px; direction: ltr !important; }
+.social-item { color: var(--text-dim); font-size: 1.3rem; transition: 0.2s; }
+.social-item:hover { color: var(--accent); transform: translateY(-3px); }
+.footer-rights { font-size: 0.7rem; color: var(--text-dim); font-family: 'JetBrains Mono'; opacity: 0.5; }
+
+/* منطق المحاذاة */
+[dir="rtl"] .align-logic { text-align: right; }
+[dir="ltr"] .align-logic { text-align: left; }
+
+#loader { position: fixed; inset: 0; background: var(--bg); display: flex; justify-content: center; align-items: center; z-index: 10000; }
+.spinner { width: 30px; height: 30px; border: 2px solid rgba(255,255,255,0.05); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) { .nav-links { display: none; } }
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="spinner"></div></div>
+
+<header>
+<nav>
+<button class="logo-btn" id="rocketBtn">🚀</button>
+<ul class="nav-links">
+<li><a href="#home" data-key="nav_home">Home</a></li>
+<li><a href="#journey" data-key="nav_journey">Journey</a></li>
+<li><a href="#projects" data-key="nav_projects">Projects</a></li>
+<li><a href="#tools" data-key="nav_res">Watchtower</a></li>
+</ul>
+<button class="lang-btn" id="langBtn">العربية</button>
+</nav>
+</header>
+
+<main class="container">
+<section id="home" class="hero">
+<div class="hero-tag" data-key="tagline">DEVELOPMENT • CYBER SECURITY • IT MANAGEMENT</div>
+<h1 data-key="mainTitle">Building Solutions, Securing Infrastructure.</h1>
+<p data-key="subBio">Abdulmohsen: A strategic IT professional specializing in advanced software development and enterprise cybersecurity.</p>
+</section>
+
+<section id="journey">
+<h2 class="section-title align-logic" data-key="nav_journey">Professional Journey</h2>
+<div class="grid">
+<div class="card align-logic">
+<span class="badge" data-key="badge_lead">Leadership</span>
+<h3 data-key="exp2_h">IT Technical Manager</h3>
+<p data-key="exp2_p">Managing high-level IT operations and overseeing software integration within the engineering sector.</p>
+</div>
+<div class="card align-logic">
+<span class="badge" data-key="badge_sales">Strategic Sales</span>
+<h3 data-key="exp1_h">Sales Specialist @ Jarir</h3>
+<p data-key="exp1_p">Merging technical product expertise with professional sales psychology to drive success.</p>
+</div>
+<div class="card align-logic">
+<span class="badge" data-key="badge_edu">Academic</span>
+<h3 data-key="exp3_h">CS & Software Engineering</h3>
+<p data-key="exp3_p">University of Hail (2025) graduate with a focus on automation and scalable systems.</p>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="section-title align-logic" data-key="nav_projects">Core Projects</h2>
+<div class="grid">
+<div class="card align-logic">
+<span class="badge">Development</span>
+<h3 data-key="proj1_h">Cyfra Architecture</h3>
+<p data-key="proj1_p">A sophisticated project dedicated to building modular and robust software ecosystems.</p>
+</div>
+<div class="card align-logic">
+<span class="badge">Cyber Security</span>
+<h3 data-key="proj2_h">System Hardening</h3>
+<p data-key="proj2_p">Automated threat detection and secure server configurations using Python scripts.</p>
+</div>
+<div class="card align-logic">
+<span class="badge">Innovation</span>
+<h3 data-key="proj3_h">Full-Stack Dev</h3>
+<p data-key="proj3_p">Delivering premium user experiences through Flutter and modern web technologies.</p>
+</div>
+</div>
+</section>
+
+<section id="tools">
+<h2 class="section-title align-logic" data-key="nav_res">The Watchtower</h2>
+<table class="res-table">
+<tbody>
+<tr>
+<td class="align-logic"><strong>VirusTotal</strong></td>
+<td class="align-logic" data-key="tool1_d">Analyzing suspicious files and URLs for malware detection.</td>
+<td style="text-align:center"><a href="https://www.virustotal.com" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
+</tr>
+<tr>
+<td class="align-logic"><strong>HIBP</strong></td>
+<td class="align-logic" data-key="tool4_d">Checking for credentials compromised in data breaches.</td>
+<td style="text-align:center"><a href="https://haveibeenpwned.com" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</main>
+
+<footer>
+<div class="social-links">
+<a href="mailto:10Abdulmohsen@gmail.com" class="social-item"><i class="fa-solid fa-envelope"></i></a>
+<a href="https://linkedin.com" target="_blank" class="social-item"><i class="fa-brands fa-linkedin-in"></i></a>
+<a href="https://x.com" target="_blank" class="social-item"><i class="fa-brands fa-x-twitter"></i></a>
+</div>
+<div class="footer-rights">© All rights reserved 2026</div>
+</footer>
+
+<script>
+/* قاموس الترجمة المكتمل */
+const dict = {
+ar: {
+nav_home: "الرئيسية", nav_journey: "المسيرة المهنية", nav_projects: "المشاريع", nav_res: "المرصد التقني",
+tagline: "تطوير • أمن سيبراني • إدارة تقنية",
+mainTitle: "بناء الحلول، حماية البنى التحتية.",
+subBio: "عبدالمحسن: متخصص تقني يجمع بين تطوير البرمجيات وهندسة الأمن السيبراني للمؤسسات.",
+badge_lead: "القيادة التقنية", badge_sales: "المبيعات الاستراتيجية", badge_edu: "الجانب الأكاديمي",
+exp1_h: "متخصص مبيعات @ جرير", exp1_p: "دمج المعرفة التقنية بسيكولوجية الإقناع الميداني لتحقيق النجاح.",
+exp2_h: "مدير تقني (IT Manager)", exp2_p: "إدارة العمليات التقنية المعقدة والإشراف على تكامل البرمجيات.",
+exp3_h: "علوم الحاسب والبرمجة", exp3_p: "خريج جامعة حائل (2025) مع تخصص دقيق في الأتمتة والأنظمة.",
+proj1_h: "هندسة سايفرا (Cyfra)", proj1_p: "مشروع متطور يركز على بناء بيئات برمجية متكاملة وقوية.",
+proj2_h: "تأمين الأنظمة", proj2_p: "كشف التهديدات وتأمين السيرفرات باستخدام سكريبتات Python مخصصة.",
+proj3_h: "تطوير الفول ستاك", proj3_p: "تقديم تجارب مستخدم فاخرة عبر تقنيات Flutter وأدوات الويب.",
+tool1_d: "تحليل الملفات والروابط المشبوهة للكشف عن البرمجيات الخبيثة.",
+tool4_d: "التحقق من تسريب البيانات الشخصية في الاختراقات العالمية.",
+lang_btn: "English"
+},
+en: {
+nav_home: "Home", nav_journey: "Journey", nav_projects: "Projects", nav_res: "Watchtower",
+tagline: "DEVELOPMENT • CYBER SECURITY • IT MANAGEMENT",
+mainTitle: "Building Solutions, Securing Infrastructure.",
+subBio: "Abdulmohsen: A strategic IT professional specializing in advanced software development and enterprise cybersecurity.",
+badge_lead: "Leadership", badge_sales: "Strategic Sales", badge_edu: "Academic",
+exp1_h: "Sales Specialist @ Jarir", exp1_p: "Merging technical product expertise with professional sales psychology to drive success.",
+exp2_h: "IT Technical Manager", exp2_p: "Managing high-level IT operations and overseeing software integration.",
+exp3_h: "CS & Software Engineering", exp3_p: "University of Hail (2025) graduate with a focus on automation.",
+proj1_h: "Cyfra Architecture", proj1_p: "A sophisticated project dedicated to building modular and robust software ecosystems.",
+proj2_h: "System Hardening", proj2_p: "Automated threat detection and secure server configurations using Python scripts.",
+proj3_h: "Full-Stack Dev", proj3_p: "Delivering premium user experiences through Flutter and modern web technologies.",
+tool1_d: "Analyzing suspicious files and URLs for malware detection.",
+tool4_d: "Checking for credentials compromised in data breaches.",
+lang_btn: "العربية"
+}
+};
+
+/* تطبيق اللغة والتبديل */
+function applyLang(lang) {
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+document.querySelectorAll('[data-key]').forEach(el => {
+const key = el.getAttribute('data-key');
+if (dict[lang][key]) el.textContent = dict[lang][key];
+});
+document.getElementById('langBtn').textContent = dict[lang].lang_btn;
+}
+
+window.onload = () => {
+let currentLang = localStorage.getItem('ab_p_final_lock') || 'en';
+applyLang(currentLang);
+setTimeout(() => { document.getElementById('loader').style.display = 'none'; }, 600);
+};
+
+document.getElementById('langBtn').onclick = () => {
+let currentLang = localStorage.getItem('ab_p_final_lock') || 'en';
+let newLang = currentLang === 'en' ? 'ar' : 'en';
+localStorage.setItem('ab_p_final_lock', newLang);
+applyLang(newLang);
+};
+
+document.getElementById('rocketBtn').onclick = () => {
+window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+</script>
+</body>
+</html>
