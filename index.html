@@ -4,341 +4,514 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b10">
-<title>Abdulmohsen | Tech Lover</title>
-<meta name="description" content="Abdulmohsen — Developer, technology enthusiast and cybersecurity learner.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080b12">
+<title>Abdulmohsen — Digital Tech Identity</title>
+<meta name="description" content="The digital space of Abdulmohsen. Exploring technology, development, cybersecurity and AI.">
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
 :root {
-  --bg:#090b10;
-  --surface:#10141d;
-  --surface2:#151b27;
-  --border:#222b3a;
-  --text:#f1f5fc;
-  --muted:#8b96a9;
+  --bg:#080b12;
+  --panel:#0d121e;
   --blue:#1b44ff;
-  --cyan:#4ca6ff;
-  --green:#53d89a;
-  --font:"Inter",sans-serif;
-  --mono:"IBM Plex Mono",monospace;
+  --glow:#4b83ff;
+  --white:#f1f5fc;
+  --muted:#8993a8;
+  --line:rgba(255,255,255,.09);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.7}
-body[dir="rtl"]{font-family:"IBM Plex Sans Arabic",sans-serif}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Manrope',sans-serif;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
-.container{width:min(1120px,90%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:#090b10eF;border-bottom:1px solid var(--border);backdrop-filter:blur(16px)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:var(--mono);font-size:20px;font-weight:600;letter-spacing:-1px}
-.logo span{color:var(--cyan)}
-.nav-links{display:flex;align-items:center;gap:25px}
-.nav-links a{font-size:13px;color:var(--muted);transition:.2s}
+.container{width:min(1160px,calc(100% - 48px));margin:auto}
+
+/* NAVIGATION */
+nav{
+  height:82px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.logo{font-weight:800;font-size:19px;letter-spacing:-1px}
+.logo span{color:var(--glow)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:12px;color:var(--muted);transition:.25s}
 .nav-links a:hover{color:white}
-.nav-actions{display:flex;gap:10px;align-items:center}
-.small-btn{background:var(--surface);border:1px solid var(--border);color:white;padding:8px 13px;border-radius:8px;font-size:12px}
-.menu-btn{display:none}
-.hero{padding:120px 0 105px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:#1b44ff18;filter:blur(100px);right:-180px;top:-120px;pointer-events:none}
-.eyebrow{font:12px var(--mono);color:var(--cyan);letter-spacing:2px;margin-bottom:25px}
-.status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border);background:#10141d;padding:7px 13px;border-radius:30px;color:#aab5c7;font-size:12px;margin-bottom:28px}
-.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
-h1{font-size:clamp(45px,8vw,88px);line-height:1.08;letter-spacing:-5px;max-width:850px;font-weight:800}
-h1 span{color:var(--cyan)}
-.hero-desc{color:var(--muted);font-size:16px;max-width:570px;margin:27px 0 32px;line-height:1.9}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.primary{background:var(--blue);padding:12px 21px;border-radius:8px;font-weight:600;font-size:13px;color:white;border:1px solid var(--blue);transition:.2s}
-.primary:hover{background:#3459ff;transform:translateY(-2px)}
-.secondary{background:var(--surface);border:1px solid var(--border);padding:12px 21px;border-radius:8px;font-size:13px}
-.secondary:hover{border-color:var(--cyan)}
-.hero-bottom{margin-top:85px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:22px;color:var(--muted);font:11px var(--mono)}
-.section{padding:90px 0;border-top:1px solid var(--border)}
-.section-label{font:11px var(--mono);color:var(--cyan);letter-spacing:2px;margin-bottom:13px}
-.section-title{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;margin-bottom:14px}
-.section-desc{color:var(--muted);font-size:14px;max-width:580px;margin-bottom:38px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:25px;transition:.25s}
-.card:hover{border-color:#3459ff;transform:translateY(-3px)}
-.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-.card-icon{width:39px;height:39px;display:grid;place-items:center;background:#1b44ff1c;border-radius:9px;color:#7ea0ff;font-size:18px}
-.tag{font:10px var(--mono);color:var(--green);border:1px solid #24503e;padding:4px 8px;border-radius:20px}
-.card h3{font-size:17px;margin-bottom:9px}
-.card p{font-size:13px;color:var(--muted);line-height:1.8}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
-.tags span{font:10px var(--mono);background:var(--surface2);border:1px solid var(--border);padding:5px 8px;border-radius:5px;color:#aebbd0}
-.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:start}
-.about-text{color:var(--muted);font-size:14px;line-height:2}
-.about-text p+p{margin-top:16px}
-.code-card{background:#0d1119;border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.code-head{padding:13px 17px;border-bottom:1px solid var(--border);font:11px var(--mono);color:var(--muted)}
-.code-body{padding:22px;font:12px/2 var(--mono);color:#aebbd0}
-.code-body .blue{color:#7ea0ff}.code-body .green{color:#53d89a}.code-body .orange{color:#e6b875}
-.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stack-item{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:17px;font-size:13px}
-.stack-item small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.terminal{background:#080b11;border:1px solid #263348;border-radius:12px;overflow:hidden}
-.terminal-head{padding:13px 17px;background:#111722;border-bottom:1px solid var(--border);display:flex;gap:7px;align-items:center}
-.terminal-head i{width:9px;height:9px;border-radius:50%;background:#e16b67}
-.terminal-head i:nth-child(2){background:#e5b75c}
-.terminal-head i:nth-child(3){background:#55c98a}
-.terminal-head span{margin-left:10px;font:11px var(--mono);color:var(--muted)}
-.terminal-content{padding:22px;font:12px/2 var(--mono);min-height:210px;color:#b8c6da}
-.terminal-line{display:flex;gap:9px}
-.prompt{color:var(--green)}
-.terminal-input{background:none;border:0;outline:none;color:white;font:inherit;flex:1;min-width:0}
-.terminal-output{color:#8fa3c0;white-space:pre-wrap;margin:7px 0 12px}
-.journal{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.journal-item{padding:20px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
-.journal-item small{color:var(--cyan);font:10px var(--mono)}
-.journal-item h3{font-size:15px;margin:10px 0}
-.journal-item p{color:var(--muted);font-size:12px}
-.contact-box{border:1px solid var(--border);background:linear-gradient(120deg,#11192b,#10141d);border-radius:15px;padding:42px;text-align:center}
-.contact-box h2{font-size:clamp(26px,4vw,38px);margin-bottom:12px}
-.contact-box p{color:var(--muted);font-size:13px;margin-bottom:25px}
-footer{padding:27px 0;border-top:1px solid var(--border);color:var(--muted);font:10px var(--mono)}
-.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-[dir="rtl"] h1,[dir="rtl"] .section-title{letter-spacing:0}
-[dir="rtl"] .eyebrow,[dir="rtl"] .section-label{letter-spacing:0}
-[dir="rtl"] .terminal-head span{margin-left:0;margin-right:10px}
-@media(max-width:760px){
- .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#0d1119;padding:22px 5%;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start}
- .nav-links.open{display:flex}
- .menu-btn{display:block}
- .hero{padding:85px 0 70px}
- h1{letter-spacing:-2.5px}
- .hero-bottom{margin-top:55px;gap:15px;flex-wrap:wrap}
- .grid,.about-grid,.journal{grid-template-columns:1fr}
- .stack-grid{grid-template-columns:repeat(2,1fr)}
- .section{padding:70px 0}
- .contact-box{padding:30px 18px}
+.nav-actions{display:flex;gap:12px;align-items:center}
+.lang-btn{
+  border:1px solid var(--line);background:transparent;color:white;
+  padding:9px 13px;border-radius:7px;font-size:11px;
+}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:23px}
+
+/* HERO */
+.hero{
+  min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;
+  align-items:center;gap:30px;padding:70px 0 95px;
+}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  color:#8ca9ff;font:11px 'DM Mono',monospace;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;
+}
+.eyebrow:before{
+  content:"";width:25px;height:1px;background:var(--glow);
+}
+.hero h1{
+  font-size:clamp(48px,6.5vw,78px);line-height:1.05;
+  letter-spacing:-5px;font-weight:800;max-width:620px;
+}
+.hero h1 span{
+  color:transparent;
+  -webkit-text-stroke:1px var(--glow);
+}
+.hero-desc{
+  color:var(--muted);font-size:15px;line-height:2;
+  max-width:480px;margin:28px 0 32px;
+}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 20px;border-radius:7px;font-size:12px;font-weight:700;
+  transition:.25s;
+}
+.btn-primary{background:var(--blue);color:white;box-shadow:0 0 30px rgba(27,68,255,.2)}
+.btn-primary:hover{background:#3158ff;transform:translateY(-3px)}
+.btn-outline{border:1px solid var(--line);color:#dce4f5}
+.btn-outline:hover{border-color:var(--glow)}
+.hero-meta{
+  display:flex;gap:25px;margin-top:55px;color:var(--muted);
+  font:10px 'DM Mono',monospace;letter-spacing:1px;
+}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:#4ce0a0;box-shadow:0 0 10px #4ce0a0}
+
+/* DIGITAL CORE */
+.core-stage{
+  min-height:470px;display:grid;place-items:center;position:relative;
+  perspective:1000px;
+}
+.core-glow{
+  position:absolute;width:340px;height:340px;border-radius:50%;
+  background:#1648ff;filter:blur(120px);opacity:.2;
+}
+.core{
+  width:300px;height:300px;position:relative;
+  transform-style:preserve-3d;animation:float 7s ease-in-out infinite;
+}
+.core-sphere{
+  position:absolute;inset:48px;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#b4ceff 0%,#467aff 8%,#1235bd 28%,#080d26 65%,#050812 100%);
+  box-shadow:inset -18px -18px 35px #02040d,
+  inset 10px 10px 25px rgba(154,190,255,.6),
+  0 0 45px rgba(40,94,255,.55),0 0 100px rgba(27,68,255,.2);
+}
+.core-sphere:after{
+  content:"";position:absolute;inset:20px;border-radius:50%;
+  border:1px solid rgba(160,195,255,.35);
+}
+.orbit{
+  position:absolute;inset:10px;border:1px solid rgba(92,142,255,.65);
+  border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg);
+  box-shadow:0 0 18px rgba(50,100,255,.12);
+}
+.orbit.two{
+  inset:0;transform:rotateY(68deg) rotateZ(25deg);
+  border-color:rgba(93,130,255,.4);
+}
+.orbit.three{
+  inset:28px;transform:rotateX(72deg) rotateZ(70deg);
+  border-style:dashed;border-color:rgba(140,170,255,.4);
+}
+.core-point{
+  position:absolute;width:9px;height:9px;border-radius:50%;
+  background:#c9dcff;box-shadow:0 0 18px 5px #3975ff;
+  top:43px;right:65px;
+}
+.core-label{
+  position:absolute;font:10px 'DM Mono',monospace;color:#8daeff;
+  letter-spacing:2px;
+}
+.label-top{top:15px;left:50%;transform:translateX(-50%)}
+.label-bottom{bottom:12px;left:50%;transform:translateX(-50%)}
+.label-side{right:-48px;top:50%;transform:rotate(90deg)}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotateY(-8deg)}
+  50%{transform:translateY(-17px) rotateY(8deg)}
+}
+.core-caption{
+  position:absolute;bottom:5px;left:50%;transform:translateX(-50%);
+  font:10px 'DM Mono',monospace;color:#687895;letter-spacing:2px;
+  white-space:nowrap;
+}
+
+/* SECTION COMMON */
+section{padding:90px 0;border-top:1px solid var(--line)}
+.section-top{
+  display:flex;justify-content:space-between;align-items:end;
+  margin-bottom:38px;gap:20px;
+}
+.section-index{font:10px 'DM Mono',monospace;color:var(--glow);letter-spacing:2px;margin-bottom:13px}
+.section-title{font-size:34px;letter-spacing:-1.5px}
+.section-sub{font-size:12px;color:var(--muted);max-width:350px;line-height:1.8}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about-card,.feature-card{
+  background:linear-gradient(145deg,rgba(18,27,47,.85),rgba(10,14,24,.8));
+  border:1px solid var(--line);border-radius:12px;padding:30px;
+}
+.about-card p{color:#a5aec0;font-size:14px;line-height:2}
+.about-card strong{color:white}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{
+  border:1px solid var(--line);border-radius:10px;padding:22px;
+  background:rgba(255,255,255,.015);
+}
+.stat b{font:25px 'DM Mono',monospace;color:#8eacff}
+.stat span{display:block;color:var(--muted);font-size:11px;margin-top:8px}
+
+/* AREAS */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature-card{min-height:220px;transition:.3s}
+.feature-card:hover{transform:translateY(-5px);border-color:rgba(75,131,255,.5)}
+.card-icon{
+  width:42px;height:42px;display:grid;place-items:center;
+  color:#8eacff;background:rgba(27,68,255,.12);
+  border:1px solid rgba(75,131,255,.2);border-radius:9px;
+  font-size:18px;margin-bottom:25px;
+}
+.feature-card h3{font-size:16px;margin-bottom:12px}
+.feature-card p{font-size:12px;line-height:1.9;color:var(--muted)}
+
+/* TERMINAL */
+.terminal{
+  border:1px solid rgba(89,130,255,.25);border-radius:12px;
+  overflow:hidden;background:#090e19;box-shadow:0 20px 80px rgba(0,0,0,.2);
+}
+.terminal-head{
+  height:43px;border-bottom:1px solid var(--line);display:flex;
+  align-items:center;padding:0 16px;gap:7px;
+}
+.terminal-head i{width:8px;height:8px;border-radius:50%;background:#39445c}
+.terminal-head span{margin-left:10px;font:10px 'DM Mono',monospace;color:#78849b}
+.terminal-body{padding:24px;font:12px/2 'DM Mono',monospace;min-height:190px}
+.terminal-line{color:#8d9bb5}
+.terminal-line b{color:#6f9aff;font-weight:400}
+.terminal-input{
+  display:flex;gap:9px;margin-top:12px;align-items:center;
+}
+.terminal-input span{color:#6f9aff}
+.terminal-input input{
+  flex:1;background:transparent;border:0;outline:0;color:white;
+  font:12px 'DM Mono',monospace;min-width:0;
+}
+#terminal-output{color:#aebbd2;white-space:pre-wrap}
+
+/* FOOTER */
+footer{padding:35px 0;border-top:1px solid var(--line)}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+footer p{font-size:10px;color:var(--muted)}
+.footer-mark{font:11px 'DM Mono',monospace;color:#7e9eff}
+
+/* RTL */
+body.ar{font-family:'IBM Plex Sans Arabic',sans-serif}
+body.ar .hero h1{letter-spacing:0;line-height:1.3}
+body.ar .hero-desc,body.ar .about-card p{line-height:2.1}
+body.ar .eyebrow{letter-spacing:0}
+body.ar .section-title{letter-spacing:0}
+body.ar .nav-links{direction:rtl}
+body.ar .hero-content{direction:rtl}
+body.ar .hero-meta{direction:rtl}
+body.ar .section-top{direction:rtl}
+body.ar .about-card,body.ar .feature-card{direction:rtl;text-align:right}
+body.ar .footer-inner{direction:rtl}
+body.ar .eyebrow:before{display:none}
+body.ar .eyebrow:after{content:"";width:25px;height:1px;background:var(--glow)}
+body.ar .terminal{direction:ltr;text-align:left}
+
+@media(max-width:800px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .hero{grid-template-columns:1fr;padding:65px 0 50px;gap:5px}
+  .hero h1{font-size:58px}
+  .core-stage{min-height:390px;transform:scale(.9)}
+  .about-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .container{width:min(100% - 32px,1160px)}
+  nav{height:70px}
+  .hero{padding-top:55px}
+  .hero h1{font-size:48px;letter-spacing:-3px}
+  .hero-desc{font-size:13px}
+  .hero-meta{gap:14px;flex-wrap:wrap;font-size:9px;margin-top:38px}
+  .core-stage{min-height:340px;transform:scale(.78);margin:-5px 0}
+  section{padding:65px 0}
+  .section-top{display:block}
+  .section-sub{margin-top:13px}
+  .section-title{font-size:28px}
+  .cards{grid-template-columns:1fr}
+  .feature-card{min-height:190px}
+  .footer-inner{flex-direction:column;text-align:center}
+  body.ar .hero h1{font-size:43px}
 }
 </style>
 </head>
 
 <body>
-<header>
- <div class="container nav">
-  <a href="#" class="logo">A<span>.</span></a>
-  <nav class="nav-links" id="navLinks">
-   <a href="#about" data-en="About" data-ar="من أنا">About</a>
-   <a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
-   <a href="#lab" data-en="Cyber Lab" data-ar="المختبر">Cyber Lab</a>
-   <a href="#stack" data-en="Stack" data-ar="التقنيات">Stack</a>
-   <a href="#journal" data-en="Journal" data-ar="المدونة">Journal</a>
-   <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
-  </nav>
-  <div class="nav-actions">
-   <button class="small-btn" id="langBtn">عربي</button>
-   <button class="small-btn menu-btn" id="menuBtn">☰</button>
+<div class="container">
+
+<nav>
+  <a class="logo" href="#">ABDUL<span>.</span></a>
+
+  <div class="nav-links">
+    <a href="#about" data-en="About" data-ar="عني">About</a>
+    <a href="#universe" data-en="Universe" data-ar="اهتماماتي">Universe</a>
+    <a href="#lab" data-en="Cyber Lab" data-ar="المختبر">Cyber Lab</a>
+    <a href="#terminal" data-en="Terminal" data-ar="الطرفية">Terminal</a>
   </div>
- </div>
-</header>
+
+  <div class="nav-actions">
+    <button class="lang-btn" id="langBtn">العربية</button>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display='flex'">☰</button>
+  </div>
+</nav>
 
 <main>
-<section class="hero">
- <div class="container">
-  <div class="status"><span class="dot"></span><span data-en="Exploring technology & building ideas" data-ar="أستكشف التقنية وأحوّل الأفكار إلى واقع">Exploring technology & building ideas</span></div>
-  <p class="eyebrow">DIGITAL IDENTITY / 2026</p>
-  <h1 data-en="Hello, I'm<br>Abdulmohsen<span>.</span>" data-ar="مرحباً، أنا<br>عبدالمحسن<span>.</span>">Hello, I'm<br>Abdulmohsen<span>.</span></h1>
-  <p class="hero-desc" data-en="Developer, technology enthusiast, and cybersecurity learner. Curious about how things work, passionate about building what comes next." data-ar="مطور ومهتم بالتقنية والأمن السيبراني. أحب فهم كيف تعمل الأشياء، وأسعى لصناعة أفكار وحلول تقنية جديدة.">Developer, technology enthusiast, and cybersecurity learner. Curious about how things work, passionate about building what comes next.</p>
-  <div class="actions">
-   <a href="#projects" class="primary" data-en="Explore my work ↗" data-ar="استكشف أعمالي ↗">Explore my work ↗</a>
-   <a href="#contact" class="secondary" data-en="Get in touch" data-ar="تواصل معي">Get in touch</a>
-  </div>
-  <div class="hero-bottom">
-   <span>BASED IN SAUDI ARABIA 🇸🇦</span>
-   <span>DEVELOPER · TECH · CYBERSECURITY</span>
-  </div>
- </div>
-</section>
+<section class="hero" style="border:0">
+  <div class="hero-content">
+    <div class="eyebrow" data-en="PERSONAL DIGITAL SPACE" data-ar="مساحتي الرقمية">PERSONAL DIGITAL SPACE</div>
 
-<section class="section" id="about">
- <div class="container">
-  <p class="section-label">01 / ABOUT</p>
-  <h2 class="section-title" data-en="Beyond the screen." data-ar="أكثر من مجرد شاشة.">Beyond the screen.</h2>
-  <div class="about-grid">
-   <div class="about-text">
-    <p data-en="I'm Abdulmohsen — someone driven by curiosity and a genuine interest in technology. I enjoy exploring software, understanding digital systems, and discovering how ideas become useful products." data-ar="أنا عبدالمحسن، شخص يقوده الفضول والشغف بالتقنية. أستمتع باستكشاف البرمجيات وفهم الأنظمة الرقمية واكتشاف كيف تتحول الأفكار إلى منتجات مفيدة.">I'm Abdulmohsen — someone driven by curiosity and a genuine interest in technology. I enjoy exploring software, understanding digital systems, and discovering how ideas become useful products.</p>
-    <p data-en="My interests span development, cybersecurity, artificial intelligence, and the ever-changing world of technology. I'm always learning, experimenting, and building." data-ar="تتوزع اهتماماتي بين البرمجة والأمن السيبراني والذكاء الاصطناعي وعالم التقنية المتغير باستمرار. أتعلم وأجرّب وأبني باستمرار.">My interests span development, cybersecurity, artificial intelligence, and the ever-changing world of technology. I'm always learning, experimenting, and building.</p>
-   </div>
-   <div class="code-card">
-    <div class="code-head">about-me.js</div>
-    <div class="code-body">
-     <div><span class="blue">const</span> developer = {</div>
-     <div>&nbsp; name: <span class="green">"Abdulmohsen"</span>,</div>
-     <div>&nbsp; interests: [</div>
-     <div>&nbsp;&nbsp; <span class="green">"Development"</span>,</div>
-     <div>&nbsp;&nbsp; <span class="green">"Cybersecurity"</span>,</div>
-     <div>&nbsp;&nbsp; <span class="green">"Artificial Intelligence"</span></div>
-     <div>&nbsp; ],</div>
-     <div>&nbsp; mindset: <span class="orange">"Always learning"</span></div>
-     <div>};</div>
+    <h1 data-en="Exploring the<br>digital <span>frontier.</span>" data-ar="أستكشف آفاق<br><span>العالم الرقمي.</span>">
+      Exploring the<br>digital <span>frontier.</span>
+    </h1>
+
+    <p class="hero-desc"
+       data-en="A space for curiosity, code, cybersecurity and ideas. Documenting my journey through technology and everything I'm passionate about."
+       data-ar="مساحة تجمع فضولي وشغفي بالبرمجة والأمن السيبراني والأفكار التقنية. هنا أوثق رحلتي وأشارك تجاربي وكل ما أكتشفه في عالم التقنية.">
+      A space for curiosity, code, cybersecurity and ideas. Documenting my journey through technology and everything I'm passionate about.
+    </p>
+
+    <div class="hero-buttons">
+      <a class="btn btn-primary" href="#universe" data-en="Explore my universe ↗" data-ar="اكتشف عالمي ↗">Explore my universe ↗</a>
+      <a class="btn btn-outline" href="#about" data-en="Get to know me" data-ar="تعرّف عليّ">Get to know me</a>
     </div>
-   </div>
+
+    <div class="hero-meta">
+      <span><i class="dot"></i><span data-en="CURIOUS BY NATURE" data-ar="شغوف بالاكتشاف">CURIOUS BY NATURE</span></span>
+      <span>DEV / CYBER / AI</span>
+    </div>
   </div>
- </div>
+
+  <div class="core-stage">
+    <div class="core-glow"></div>
+    <div class="core">
+      <div class="core-sphere"></div>
+      <div class="orbit"></div>
+      <div class="orbit two"></div>
+      <div class="orbit three"></div>
+      <div class="core-point"></div>
+      <div class="core-label label-top">CORE.SYS</div>
+      <div class="core-label label-bottom">01 — DIGITAL MIND</div>
+      <div class="core-label label-side">ONLINE</div>
+    </div>
+    <div class="core-caption">A MIND IN CONSTANT EVOLUTION</div>
+  </div>
 </section>
 
-<section class="section" id="projects">
- <div class="container">
-  <p class="section-label">02 / SELECTED WORK</p>
-  <h2 class="section-title" data-en="Things I'm building." data-ar="أشياء أعمل على بنائها.">Things I'm building.</h2>
-  <p class="section-desc" data-en="A space for experiments, personal projects, and ideas in progress." data-ar="مساحة للتجارب والمشاريع الشخصية والأفكار التي أعمل عليها.">A space for experiments, personal projects, and ideas in progress.</p>
-  <div class="grid">
-   <article class="card">
-    <div class="card-top"><div class="card-icon">⌘</div><span class="tag">PERSONAL</span></div>
-    <h3>Personal Digital Identity</h3>
-    <p data-en="A personal platform to document my journey in technology, development, and learning." data-ar="منصة شخصية لتوثيق رحلتي في التقنية والبرمجة والتعلم.">A personal platform to document my journey in technology, development, and learning.</p>
-    <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-   </article>
-   <article class="card">
-    <div class="card-top"><div class="card-icon">⌁</div><span class="tag">EXPLORING</span></div>
-    <h3>Cybersecurity Lab</h3>
-    <p data-en="A learning environment for exploring security concepts, ethical hacking, and digital defense." data-ar="بيئة تعليمية لاستكشاف مفاهيم الأمن السيبراني والاختبار الأخلاقي والدفاع الرقمي.">A learning environment for exploring security concepts, ethical hacking, and digital defense.</p>
-    <div class="tags"><span>Cybersecurity</span><span>Linux</span><span>Networking</span></div>
-   </article>
+<section id="about">
+  <div class="section-top">
+    <div>
+      <div class="section-index">01 / IDENTITY</div>
+      <h2 class="section-title" data-en="Beyond the screen." data-ar="ما وراء الشاشة.">Beyond the screen.</h2>
+    </div>
+    <p class="section-sub" data-en="Not just what I do. A little about how I think, learn and explore." data-ar="مو مجرد أشياء أعملها، بل لمحة عن طريقة تفكيري وتعلمي واستكشافي.">
+      Not just what I do. A little about how I think, learn and explore.
+    </p>
   </div>
- </div>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <p data-en="I'm <strong>Abdulmohsen</strong> — a technology enthusiast interested in the intersection of development, cybersecurity and artificial intelligence. I believe curiosity is the starting point of every meaningful idea. This website is my evolving digital space: a place to build, experiment, learn and share." data-ar="أنا <strong>عبدالمحسن</strong>، مهتم بالتقنية وكل ما يجمع بين البرمجة والأمن السيبراني والذكاء الاصطناعي. أؤمن أن الفضول هو بداية كل فكرة تستحق الاستكشاف. هذا الموقع مساحتي الرقمية المتجددة للتجربة والتعلم والبناء والمشاركة.">
+        I'm <strong>Abdulmohsen</strong> — a technology enthusiast interested in the intersection of development, cybersecurity and artificial intelligence. I believe curiosity is the starting point of every meaningful idea. This website is my evolving digital space: a place to build, experiment, learn and share.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><b>01</b><span data-en="Curiosity first" data-ar="الفضول أولاً">Curiosity first</span></div>
+      <div class="stat"><b>∞</b><span data-en="Always learning" data-ar="تعلم مستمر">Always learning</span></div>
+      <div class="stat"><b>DEV</b><span data-en="Building ideas" data-ar="تحويل الأفكار إلى واقع">Building ideas</span></div>
+      <div class="stat"><b>CYBER</b><span data-en="Thinking securely" data-ar="تفكير أمني">Thinking securely</span></div>
+    </div>
+  </div>
 </section>
 
-<section class="section" id="lab">
- <div class="container">
-  <p class="section-label">03 / CYBER LAB</p>
-  <h2 class="section-title" data-en="Curiosity meets security." data-ar="حيث يلتقي الفضول بالأمن.">Curiosity meets security.</h2>
-  <p class="section-desc" data-en="My learning journey into understanding systems, vulnerabilities, and digital protection." data-ar="رحلتي في فهم الأنظمة والثغرات وأساليب الحماية الرقمية.">My learning journey into understanding systems, vulnerabilities, and digital protection.</p>
-  <div class="grid">
-   <div class="card"><div class="card-icon">⌘</div><h3>Networking</h3><p data-en="Understanding networks, protocols, and how devices communicate." data-ar="فهم الشبكات والبروتوكولات وكيفية تواصل الأجهزة.">Understanding networks, protocols, and how devices communicate.</p></div>
-   <div class="card"><div class="card-icon">⌁</div><h3>Ethical Hacking</h3><p data-en="Learning authorized security testing and vulnerability assessment." data-ar="تعلم اختبار الأمان المصرح به وتقييم الثغرات.">Learning authorized security testing and vulnerability assessment.</p></div>
+<section id="universe">
+  <div class="section-top">
+    <div>
+      <div class="section-index">02 / INTERESTS</div>
+      <h2 class="section-title" data-en="My tech universe." data-ar="عالمي التقني.">My tech universe.</h2>
+    </div>
+    <p class="section-sub" data-en="The fields I explore, the tools I experiment with, and the ideas that keep me curious." data-ar="مجالات أستكشفها، وأدوات أجربها، وأفكار تدفعني للاستمرار.">
+      The fields I explore, the tools I experiment with, and the ideas that keep me curious.
+    </p>
   </div>
- </div>
+
+  <div class="cards">
+    <article class="feature-card">
+      <div class="card-icon">⌘</div>
+      <h3 data-en="Development" data-ar="البرمجة والتطوير">Development</h3>
+      <p data-en="Turning ideas into digital experiences through code, interfaces and creative problem-solving." data-ar="تحويل الأفكار إلى تجارب رقمية باستخدام البرمجة والواجهات وحل المشكلات بطريقة إبداعية.">Turning ideas into digital experiences through code, interfaces and creative problem-solving.</p>
+    </article>
+    <article class="feature-card">
+      <div class="card-icon">⌁</div>
+      <h3 data-en="Cybersecurity" data-ar="الأمن السيبراني">Cybersecurity</h3>
+      <p data-en="Understanding vulnerabilities, exploring defensive security and learning ethical hacking." data-ar="فهم الثغرات واستكشاف الحماية الرقمية وتعلم الاختراق الأخلاقي.">Understanding vulnerabilities, exploring defensive security and learning ethical hacking.</p>
+    </article>
+    <article class="feature-card">
+      <div class="card-icon">✳</div>
+      <h3 data-en="Artificial Intelligence" data-ar="الذكاء الاصطناعي">Artificial Intelligence</h3>
+      <p data-en="Exploring intelligent systems, automation and the possibilities of machine learning." data-ar="استكشاف الأنظمة الذكية والأتمتة وإمكانات تعلم الآلة.">Exploring intelligent systems, automation and the possibilities of machine learning.</p>
+    </article>
+  </div>
 </section>
 
-<section class="section" id="stack">
- <div class="container">
-  <p class="section-label">04 / TECH STACK</p>
-  <h2 class="section-title" data-en="Tools & technologies." data-ar="الأدوات والتقنيات.">Tools & technologies.</h2>
-  <p class="section-desc" data-en="Technologies I'm exploring and working with." data-ar="تقنيات أستكشفها وأعمل على تطوير مهاراتي فيها.">Technologies I'm exploring and working with.</p>
-  <div class="stack-grid">
-   <div class="stack-item">HTML / CSS<small>Web foundations</small></div>
-   <div class="stack-item">JavaScript<small>Programming</small></div>
-   <div class="stack-item">Python<small>Exploring</small></div>
-   <div class="stack-item">Linux<small>Operating systems</small></div>
-   <div class="stack-item">Git & GitHub<small>Version control</small></div>
-   <div class="stack-item">Networking<small>Core concepts</small></div>
-   <div class="stack-item">Cybersecurity<small>Security fundamentals</small></div>
-   <div class="stack-item">AI<small>Artificial intelligence</small></div>
+<section id="lab">
+  <div class="section-top">
+    <div>
+      <div class="section-index">03 / EXPERIMENTS</div>
+      <h2 class="section-title" data-en="The Cyber Lab." data-ar="المختبر التقني.">The Cyber Lab.</h2>
+    </div>
+    <p class="section-sub" data-en="A place for experiments, learning notes and technical discoveries. More coming soon." data-ar="مساحة للتجارب والملاحظات والاكتشافات التقنية. المزيد قريباً.">
+      A place for experiments, learning notes and technical discoveries. More coming soon.
+    </p>
   </div>
- </div>
+
+  <div class="cards">
+    <article class="feature-card">
+      <div class="card-icon">⌘</div>
+      <h3 data-en="Projects" data-ar="المشاريع">Projects</h3>
+      <p data-en="Things I'm building, from small experiments to bigger ideas." data-ar="أشياء أعمل على بنائها، من التجارب الصغيرة إلى الأفكار الأكبر.">Things I'm building, from small experiments to bigger ideas.</p>
+    </article>
+    <article class="feature-card">
+      <div class="card-icon">⌕</div>
+      <h3 data-en="Learning Log" data-ar="سجل التعلم">Learning Log</h3>
+      <p data-en="A record of what I'm learning, discovering and improving." data-ar="توثيق لما أتعلمه وأكتشفه وأعمل على تطويره.">A record of what I'm learning, discovering and improving.</p>
+    </article>
+    <article class="feature-card">
+      <div class="card-icon">◈</div>
+      <h3 data-en="Experiments" data-ar="التجارب">Experiments</h3>
+      <p data-en="A sandbox for testing ideas, tools and technologies." data-ar="مساحة لاختبار الأفكار والأدوات والتقنيات الجديدة.">A sandbox for testing ideas, tools and technologies.</p>
+    </article>
+  </div>
 </section>
 
-<section class="section" id="terminal">
- <div class="container">
-  <p class="section-label">05 / INTERACTIVE TERMINAL</p>
-  <h2 class="section-title" data-en="A little command line." data-ar="نافذة أوامر تفاعلية.">A little command line.</h2>
-  <p class="section-desc" data-en="Try a command. Type help to get started." data-ar="جرّب أحد الأوامر. اكتب help للبدء.">Try a command. Type help to get started.</p>
+<section id="terminal">
+  <div class="section-top">
+    <div>
+      <div class="section-index">04 / INTERACTIVE</div>
+      <h2 class="section-title" data-en="A little terminal." data-ar="طرفية صغيرة.">A little terminal.</h2>
+    </div>
+    <p class="section-sub" data-en="Try a command. Explore this space from the command line." data-ar="جرّب أمراً واستكشف هذه المساحة من خلال سطر الأوامر.">
+      Try a command. Explore this space from the command line.
+    </p>
+  </div>
+
   <div class="terminal">
-   <div class="terminal-head"><i></i><i></i><i></i><span>abdulmohsen@portfolio: ~</span></div>
-   <div class="terminal-content" id="terminalContent">
-    <div>Welcome to Abdulmohsen's terminal.</div>
-    <div>Type <span style="color:#53d89a">help</span> to explore.</div>
-    <div class="terminal-line"><span class="prompt">visitor@site:~$</span><input id="terminalInput" class="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command"></div>
-   </div>
+    <div class="terminal-head">
+      <i></i><i></i><i></i>
+      <span>abdulmohsen@digital-space ~</span>
+    </div>
+    <div class="terminal-body">
+      <div id="terminal-output">Welcome to my digital space.
+Type "help" to see available commands.</div>
+      <form class="terminal-input" id="terminal-form">
+        <span>➜</span>
+        <input id="terminal-command" autocomplete="off" placeholder="Type a command..." aria-label="Terminal command">
+      </form>
+    </div>
   </div>
- </div>
-</section>
-
-<section class="section" id="journal">
- <div class="container">
-  <p class="section-label">06 / JOURNAL</p>
-  <h2 class="section-title" data-en="Notes from the journey." data-ar="ملاحظات من الرحلة.">Notes from the journey.</h2>
-  <p class="section-desc" data-en="Thoughts, discoveries, and things worth sharing." data-ar="أفكار واكتشافات وأشياء تستحق المشاركة.">Thoughts, discoveries, and things worth sharing.</p>
-  <div class="journal">
-   <article class="journal-item"><small>LEARNING / 01</small><h3 data-en="Understanding the digital world" data-ar="فهم العالم الرقمي">Understanding the digital world</h3><p data-en="Documenting what I learn, one step at a time." data-ar="أوثق ما أتعلمه، خطوة بخطوة.">Documenting what I learn, one step at a time.</p></article>
-   <article class="journal-item"><small>TECH / 02</small><h3 data-en="Exploring what's next" data-ar="استكشاف ما هو قادم">Exploring what's next</h3><p data-en="Ideas and technologies that inspire me." data-ar="أفكار وتقنيات تلهمني.">Ideas and technologies that inspire me.</p></article>
-  </div>
- </div>
-</section>
-
-<section class="section" id="contact">
- <div class="container">
-  <div class="contact-box">
-   <p class="section-label">07 / CONNECT</p>
-   <h2 data-en="Let's connect." data-ar="خلّنا نتواصل.">Let's connect.</h2>
-   <p data-en="Have an idea, a project, or just want to talk tech? My inbox is open." data-ar="عندك فكرة أو مشروع أو تبي تتكلم عن التقنية؟ يسعدني تواصلك.">Have an idea, a project, or just want to talk tech? My inbox is open.</p>
-   <a href="mailto:hello@abdulmohsen.tech" class="primary">Say Hello ↗</a>
-  </div>
- </div>
 </section>
 </main>
 
 <footer>
- <div class="container footer-inner">
-  <span>© 2026 ABDULMOHSEN</span>
-  <span>BUILT WITH CURIOSITY & CODE.</span>
- </div>
+  <div class="footer-inner">
+    <a class="logo" href="#">ABDUL<span>.</span></a>
+    <p>© 2026 Abdulmohsen. <span data-en="Built with curiosity." data-ar="بُني بشغف وفضول.">Built with curiosity.</span></p>
+    <div class="footer-mark">FROM IDEA TO REALITY_</div>
+  </div>
 </footer>
 
+</div>
+
 <script>
-const langBtn = document.getElementById("langBtn");
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-let currentLang = "en";
+const langBtn = document.getElementById('langBtn');
+let currentLang = 'en';
 
-langBtn.addEventListener("click", () => {
- currentLang = currentLang === "en" ? "ar" : "en";
- document.documentElement.lang = currentLang;
- document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
- document.body.dir = currentLang === "ar" ? "rtl" : "ltr";
- document.querySelectorAll("[data-en]").forEach(el => {
-   el.innerHTML = el.dataset[currentLang];
- });
- langBtn.textContent = currentLang === "en" ? "عربي" : "English";
+function setLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.body.classList.toggle('ar', lang === 'ar');
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.innerHTML = el.dataset[lang];
+  });
+
+  langBtn.textContent = lang === 'en' ? 'العربية' : 'English';
+  document.getElementById('terminal-command').placeholder =
+    lang === 'en' ? 'Type a command...' : 'اكتب أمراً...';
+}
+
+langBtn.addEventListener('click', () => {
+  setLanguage(currentLang === 'en' ? 'ar' : 'en');
 });
 
-menuBtn.addEventListener("click", () => {
- navLinks.classList.toggle("open");
-});
-navLinks.querySelectorAll("a").forEach(link => {
- link.addEventListener("click", () => navLinks.classList.remove("open"));
-});
+const form = document.getElementById('terminal-form');
+const commandInput = document.getElementById('terminal-command');
+const output = document.getElementById('terminal-output');
 
-const terminal = document.getElementById("terminalContent");
-const terminalInput = document.getElementById("terminalInput");
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const command = commandInput.value.trim().toLowerCase();
+  if (!command) return;
 
-const commands = {
- help: "Available commands:\n help     - Show commands\n about    - About Abdulmohsen\n projects - View projects\n skills   - Explore technologies\n lab      - Cybersecurity interests\n contact  - Contact information\n clear    - Clear terminal",
- about: "I'm Abdulmohsen.\nDeveloper, technology enthusiast & cybersecurity learner.",
- projects: "Projects:\n- Personal Digital Identity\n- Cybersecurity Lab",
- skills: "HTML / CSS\nJavaScript\nPython\nLinux\nGit & GitHub\nNetworking\nCybersecurity\nAI",
- lab: "Cyber Lab:\nNetworking\nEthical Hacking\nSecurity Fundamentals\nDigital Defense",
- contact: "Email: hello@abdulmohsen.tech",
-};
+  const commands = {
+    help: currentLang === 'en'
+      ? 'Available commands: about, interests, projects, clear, whoami'
+      : 'الأوامر المتاحة: about, interests, projects, clear, whoami',
+    about: currentLang === 'en'
+      ? 'A curious mind exploring technology, development and cybersecurity.'
+      : 'عقل فضولي يستكشف التقنية والبرمجة والأمن السيبراني.',
+    interests: 'Development / Cybersecurity / Artificial Intelligence',
+    projects: currentLang === 'en'
+      ? 'Projects are being prepared. Stay tuned.'
+      : 'المشاريع قيد التجهيز. ترقب القادم.',
+    whoami: 'Abdulmohsen — Tech Explorer',
+    clear: ''
+  };
 
-terminalInput.addEventListener("keydown", event => {
- if(event.key !== "Enter") return;
- const command = terminalInput.value.trim().toLowerCase();
+  const response = commands[command] ??
+    (currentLang === 'en'
+      ? 'Command not found. Type "help".'
+      : 'الأمر غير معروف. اكتب help.');
 
- const line = document.createElement("div");
- line.className = "terminal-line";
- line.innerHTML = '<span class="prompt">visitor@site:~$</span>';
- const value = document.createElement("span");
- value.textContent = command;
- line.appendChild(value);
-
- if(command === "clear") {
-   terminal.innerHTML = "";
- } else {
-   terminal.insertBefore(line, terminalInput.parentElement);
-   const output = document.createElement("div");
-   output.className = "terminal-output";
-   output.textContent = commands[command] || (command ? "Command not found. Type help to see available commands." : "");
-   terminal.insertBefore(output, terminalInput.parentElement);
- }
- terminalInput.value = "";
- terminal.scrollTop = terminal.scrollHeight;
+  output.textContent = '> ' + command + '\n' + response;
+  commandInput.value = '';
 });
 </script>
 </body>
