@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" id="themeColorMeta" content="#080b12">
+<title>Log / سِجل — Abdulmohsen</title>
+<meta name="description" content="Personal technical log and field notes by Abdulmohsen.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080b12;
+  --nav-bg: rgba(8, 11, 18, .85);
+  --card-bg: linear-gradient(145deg, rgba(18, 27, 47, .85), rgba(10, 14, 24, .8));
+  --btn-bg: rgba(255, 255, 255, .025);
+  --grid-line: rgba(255, 255, 255, .018);
+  --blue: #1b44ff;
+  --glow: #4b83ff;
+  --white: #f1f5fc;
+  --text-soft: #b4bdd0;
+  --muted: #8993a8;
+  --line: rgba(255, 255, 255, .09);
+  --card-shadow: none;
+  --font-en: 'IBM Plex Sans', sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+body.light {
+  --bg: #f4f6fa;
+  --nav-bg: rgba(244, 246, 250, .88);
+  --card-bg: #ffffff;
+  --btn-bg: rgba(15, 23, 42, .03);
+  --grid-line: rgba(15, 23, 42, .04);
+  --blue: #1b44ff;
+  --glow: #1b44ff;
+  --white: #0f172a;
+  --text-soft: #334155;
+  --muted: #475569;
+  --line: rgba(15, 23, 42, .1);
+  --card-shadow: 0 8px 30px rgba(15, 23, 42, .04);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-en);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .25s ease, color .25s ease;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.container { width: min(1160px, calc(100% - 48px)); margin: auto; }
+
+/* STICKY NAV */
+.nav-wrap {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+nav {
+  height: 76px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 20px;
+  align-items: center;
+  direction: ltr;
+  position: relative;
+}
+.nav-links {
+  display: flex; gap: 28px; align-items: center; justify-content: center;
+  direction: ltr;
+}
+.nav-links a {
+  font-size: 13px; color: var(--muted); transition: .25s;
+  font-weight: 500; white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+
+.nav-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); background: var(--btn-bg);
+  color: var(--white); width: 40px; height: 40px; border-radius: 9px;
+  transition: .25s; flex-shrink: 0;
+}
+.icon-btn:hover, .icon-btn.active { border-color: var(--glow); color: var(--glow); }
+.icon-btn svg { width: 18px; height: 18px; }
+
+.menu-btn {
+  display: none; background: var(--btn-bg); border: 1px solid var(--line);
+  border-radius: 9px; color: var(--white); font-size: 18px; width: 40px; height: 40px;
+  place-items: center; flex-shrink: 0;
+}
+
+/* SEARCH DRAWER */
+.search-drawer {
+  display: none;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--line);
+}
+.search-drawer.open { display: block; }
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.search-bar:focus-within { border-color: var(--glow); }
+.search-bar input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--white);
+  font-size: 14px;
+}
+.search-bar input::placeholder { color: var(--muted); }
+.kbd-hint {
+  font: 11px var(--font-mono);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* HEADER */
+.log-head {
+  padding: 64px 0 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: start;
+}
+.log-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.section-index {
+  font: 11px var(--font-mono); color: var(--glow);
+  letter-spacing: 2px; direction: ltr;
+}
+.live-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font: 11px var(--font-mono); color: var(--muted);
+  padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: #4ce0a0; box-shadow: 0 0 10px #4ce0a0; }
+.log-title { font-size: clamp(36px, 5vw, 54px); font-weight: 700; letter-spacing: -1.5px; }
+.log-sub { color: var(--muted); font-size: 15.5px; line-height: 1.85; max-width: 640px; }
+
+/* FILTERS */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.filter-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--btn-bg);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: .2s;
+}
+.filter-btn:hover { color: var(--white); border-color: var(--glow); }
+.filter-btn.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+/* ENTRIES */
+.entries {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding-bottom: 90px;
+}
+.entry {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: start;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.entry:hover { transform: translateY(-4px); border-color: rgba(75, 131, 255, .45); }
+.entry-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font: 11px var(--font-mono);
+  color: var(--glow);
+}
+.entry-date { color: var(--muted); }
+.entry h2 { font-size: 18px; font-weight: 600; cursor: pointer; }
+.entry h2:hover { color: var(--glow); }
+.entry p { color: var(--muted); font-size: 13.5px; line-height: 1.85; flex: 1; }
+.entry-cmd-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #090e19;
+  border: 1px solid rgba(89, 130, 255, .25);
+  border-radius: 8px;
+  padding: 8px 10px;
+  direction: ltr;
+}
+.entry-cmd {
+  flex: 1;
+  color: #aebbd2;
+  font: 12px var(--font-mono);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.copy-btn {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: #dbe6ff;
+  font: 11px var(--font-mono);
+  padding: 4px 9px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: .2s;
+}
+.copy-btn:hover { border-color: var(--glow); }
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+/* MODAL */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(4, 7, 15, .72);
+  backdrop-filter: blur(8px);
+  display: none; place-items: center; padding: 20px;
+}
+.modal-backdrop.open { display: grid; }
+.modal {
+  width: min(620px, 100%);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  display: flex; flex-direction: column; gap: 14px;
+  text-align: start;
+}
+.modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.modal-close {
+  background: var(--btn-bg); border: 1px solid var(--line); color: var(--white);
+  width: 34px; height: 34px; border-radius: 8px;
+}
+
+/* RTL */
+body.ar { font-family: var(--font-ar); }
+body.ar .log-head, body.ar .entry, body.ar .entry h2, body.ar .entry p, body.ar .modal { text-align: right; }
+body.ar .log-title { letter-spacing: 0; }
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+    position: absolute; top: 76px; left: 0; right: 0;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+    flex-direction: column; padding: 18px; gap: 16px;
+  }
+  .nav-links.open { display: flex; }
+  .menu-btn { display: grid; }
+  .entries { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .container { width: min(100% - 32px, 1160px); }
+  nav { height: 68px; gap: 10px; }
+  .nav-links { top: 68px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav-wrap">
+  <div class="container">
+    <nav>
+      <button class="icon-btn" id="searchToggleBtn" aria-label="Search lab" aria-expanded="false" title="Search (/)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#about" data-en="Mindset" data-ar="المنهجية">Mindset</a>
+        <a href="index.html#strengths" data-en="Strengths" data-ar="ما أُتقنه">Strengths</a>
+        <a class="active" href="log.html" data-en="Log" data-ar="سِجل">Log</a>
+        <a href="index.html#terminal" data-en="Terminal" data-ar="الطرفية">Terminal</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="icon-btn" href="index.html" aria-label="Home" title="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+        </a>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" aria-pressed="false" title="Toggle theme"></button>
+        <button class="icon-btn" id="langBtn" aria-label="Switch Language" title="Switch Language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+
+    <div class="search-drawer" id="searchDrawer">
+      <div class="search-bar">
+        <input id="searchInput" type="search" placeholder="Search notes, tools, or commands..." autocomplete="off">
+        <span class="kbd-hint">ESC</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="log-head">
+    <div class="log-meta-row">
+      <span class="section-index">FIELD NOTES / LOG</span>
+      <span class="live-pill"><i class="dot"></i><span id="entryCount">6 entries</span></span>
+    </div>
+    <h1 class="log-title" data-en="Log." data-ar="سِجل.">Log.</h1>
+    <p class="log-sub"
+       data-en="A living working notebook of what I test, break, and document across systems, security, and tools."
+       data-ar="دفتر تشغيل حي لما أختبره وأفككه وأوثّقه في الأنظمة، الأمن، والأدوات.">
+      A living working notebook of what I test, break, and document across systems, security, and tools.
+    </p>
+  </section>
+
+  <section class="filters" id="filters"></section>
+  <section class="entries" id="entries"></section>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal">
+    <div class="modal-top">
+      <span class="section-index" id="modalCat"></span>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc" style="color:var(--muted);line-height:1.9"></p>
+    <div class="entry-cmd-wrap">
+      <code class="entry-cmd" id="modalCmd"></code>
+      <button class="copy-btn" id="modalCopy">Copy</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  { id: 'all', en: 'All', ar: 'الكل' },
+  { id: 'systems', en: 'Systems & Code', ar: 'البرمجة والأنظمة' },
+  { id: 'security', en: 'Security & SOC', ar: 'الأمن السيبراني' },
+  { id: 'recon', en: 'Recon & Intel', ar: 'الاستخبارات والفحص' },
+  { id: 'cloud', en: 'Cloud & Infra', ar: 'الحوسبة السحابية' },
+  { id: 'ai', en: 'AI & Workflows', ar: 'الذكاء الاصطناعي' },
+  { id: 'toolbelt', en: 'Toolbelt', ar: 'فهرس الأدوات' }
+];
+
+const ENTRIES = [
+  {
+    cat: 'systems', date: '2026-12',
+    enTitle: 'Quick process & port check on Linux', arTitle: 'فحص سريع للمنافذ والعمليات في لينكس',
+    enDesc: 'Verify listening services before debugging firewall or reverse-proxy issues.',
+    arDesc: 'التحقق من المنافذ المفتوحة قبل تتبع مشاكل الجدار الناري أو البروكسي.',
+    cmd: 'ss -tulpn'
+  },
+  {
+    cat: 'security', date: '2026-12',
+    enTitle: 'Baseline triage order for auth alerts', arTitle: 'ترتيب الفرز الأولي لتنبيهات الدخول',
+    enDesc: 'Check source reputation, time window, and privilege delta before escalating.',
+    arDesc: 'فحص مصدر التنبيه والنافذة الزمنية وتغير الصلاحيات قبل التصعيد.',
+    cmd: 'journalctl -u ssh --since "1 hour ago"'
+  },
+  {
+    cat: 'recon', date: '2026-12',
+    enTitle: 'Structuring passive scope notes', arTitle: 'تنظيم ملاحظات النطاق الاستطلاعي',
+    enDesc: 'Keep targets, timestamps, and hypotheses separated from raw outputs.',
+    arDesc: 'فصل الأهداف والتواريخ والفرضيات عن المخرجات الخام لسهولة المراجعة.',
+    cmd: 'dig +short example.com'
+  },
+  {
+    cat: 'cloud', date: '2026-12',
+    enTitle: 'VM snapshot discipline before edits', arTitle: 'أخذ لقطة قبل تعديل الإعدادات',
+    enDesc: 'Save a clean recovery point prior to kernel, network, or package changes.',
+    arDesc: 'حفظ نقطة استعادة نظيفة قبل أي تعديل في الشبكة أو الحزم.',
+    cmd: 'uptime && df -h'
+  },
+  {
+    cat: 'ai', date: '2026-12',
+    enTitle: 'Constraint-first prompts for code reviews', arTitle: 'برومبتات مبنية على القيود لمراجعة الكود',
+    enDesc: 'Specify stack, edge cases, and zero-rewrite rules to get signal over fluff.',
+    arDesc: 'تحديد البيئة والحالات الحدية ومنع إعادة الكتابة العشوائية.',
+    cmd: 'git diff --stat'
+  },
+  {
+    cat: 'toolbelt', date: '2026-12',
+    enTitle: 'Curating high-signal reference links', arTitle: 'انتقاء روابط المراجع عالية القيمة',
+    enDesc: 'Only keep tools that survived real weekly use; drop bookmarks that sit idle.',
+    arDesc: 'الاحتفاظ بالأدوات التي تُستخدم فعلياً وحذف الإشارات المرجعية المهجورة.',
+    cmd: 'echo "keep: tested | drop: stale"'
+  }
+];
+
+const themeBtn = document.getElementById('themeBtn');
+const themeColorMeta = document.getElementById('themeColorMeta');
+const langBtn = document.getElementById('langBtn');
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+const searchToggleBtn = document.getElementById('searchToggleBtn');
+const searchDrawer = document.getElementById('searchDrawer');
+const searchInput = document.getElementById('searchInput');
+const filtersEl = document.getElementById('filters');
+const entriesEl = document.getElementById('entries');
+const entryCount = document.getElementById('entryCount');
+
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalClose = document.getElementById('modalClose');
+const modalCat = document.getElementById('modalCat');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const modalCmd = document.getElementById('modalCmd');
+const modalCopy = document.getElementById('modalCopy');
+
+const sunIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`;
+const moonIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`;
+
+let currentLang = 'en';
+let activeCat = 'all';
+
+function setTheme(theme) {
+  const isLight = theme === 'light';
+  document.body.classList.toggle('light', isLight);
+  themeBtn.innerHTML = isLight ? moonIcon : sunIcon;
+  themeBtn.setAttribute('aria-pressed', String(isLight));
+  themeColorMeta.setAttribute('content', isLight ? '#f4f6fa' : '#080b12');
+  localStorage.setItem('theme', theme);
+}
+setTheme(localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+themeBtn.addEventListener('click', () => setTheme(document.body.classList.contains('light') ? 'dark' : 'light'));
+
+function toggleSearch(forceOpen) {
+  const open = typeof forceOpen === 'boolean' ? forceOpen : !searchDrawer.classList.contains('open');
+  searchDrawer.classList.toggle('open', open);
+  searchToggleBtn.classList.toggle('active', open);
+  searchToggleBtn.setAttribute('aria-expanded', String(open));
+  if (open) searchInput.focus();
+}
+searchToggleBtn.addEventListener('click', () => toggleSearch());
+
+document.addEventListener('keydown', e => {
+  if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) && document.activeElement !== searchInput) {
+    e.preventDefault();
+    toggleSearch(true);
+  } else if (e.key === 'Escape') {
+    toggleSearch(false);
+    closeModal();
+  }
+});
+
+function copyText(text, btn) {
+  navigator.clipboard?.writeText(text);
+  const prev = btn.textContent;
+  btn.textContent = currentLang === 'en' ? 'Copied' : 'تم النسخ';
+  setTimeout(() => { btn.textContent = prev; }, 1200);
+}
+
+function openModal(item, catLabel) {
+  modalCat.textContent = `${catLabel} — ${item.date}`;
+  modalTitle.textContent = currentLang === 'en' ? item.enTitle : item.arTitle;
+  modalDesc.textContent = currentLang === 'en' ? item.enDesc : item.arDesc;
+  modalCmd.textContent = item.cmd;
+  modalCopy.onclick = () => copyText(item.cmd, modalCopy);
+  modalBackdrop.classList.add('open');
+  modalBackdrop.setAttribute('aria-hidden', 'false');
+}
+function closeModal() {
+  modalBackdrop.classList.remove('open');
+  modalBackdrop.setAttribute('aria-hidden', 'true');
+}
+modalClose.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) closeModal(); });
+
+function renderFilters() {
+  filtersEl.innerHTML = CATEGORIES.map(c =>
+    `<button class="filter-btn ${c.id === activeCat ? 'active' : ''}" data-cat="${c.id}">${c[currentLang]}</button>`
+  ).join('');
+  filtersEl.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.cat;
+      renderFilters();
+      renderEntries();
+    });
+  });
+}
+
+function renderEntries() {
+  const q = searchInput.value.trim().toLowerCase();
+  const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+  const list = ENTRIES.filter(item => {
+    const matchCat = activeCat === 'all' || item.cat === activeCat;
+    const text = `${item.enTitle} ${item.arTitle} ${item.enDesc} ${item.arDesc} ${item.cmd}`.toLowerCase();
+    return matchCat && (!q || text.includes(q));
+  });
+
+  entryCount.textContent = currentLang === 'en'
+    ? `${list.length} ${list.length === 1 ? 'entry' : 'entries'}`
+    : `${list.length} تدوينة`;
+
+  if (!list.length) {
+    entriesEl.innerHTML = `<div class="empty">${currentLang === 'en' ? 'No matching entries.' : 'لا توجد إدخالات مطابقة.'}</div>`;
+    return;
+  }
+
+  entriesEl.innerHTML = list.map((item, idx) => `
+    <article class="entry">
+      <div class="entry-meta">
+        <span>${catMap[item.cat][currentLang]}</span>
+        <span class="entry-date">${item.date}</span>
+      </div>
+      <h2 data-idx="${idx}">${currentLang === 'en' ? item.enTitle : item.arTitle}</h2>
+      <p>${currentLang === 'en' ? item.enDesc : item.arDesc}</p>
+      <div class="entry-cmd-wrap">
+        <code class="entry-cmd">$ ${item.cmd}</code>
+        <button class="copy-btn" data-cmd="${item.cmd.replace(/"/g, '&quot;')}">${currentLang === 'en' ? 'Copy' : 'نسخ'}</button>
+      </div>
+    </article>
+  `).join('');
+
+  entriesEl.querySelectorAll('h2').forEach(h => {
+    const item = list[Number(h.dataset.idx)];
+    h.addEventListener('click', () => openModal(item, catMap[item.cat][currentLang]));
+  });
+  entriesEl.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => copyText(btn.dataset.cmd, btn));
+  });
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.body.classList.toggle('ar', lang === 'ar');
+  document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = el.dataset[lang]; });
+  searchInput.placeholder = lang === 'en' ? 'Search notes, tools, or commands...' : 'ابحث في الملاحظات، الأدوات، أو الأوامر...';
+  renderFilters();
+  renderEntries();
+}
+
+langBtn.addEventListener('click', () => setLanguage(currentLang === 'en' ? 'ar' : 'en'));
+searchInput.addEventListener('input', renderEntries);
+
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.textContent = open ? '✕' : '☰';
+});
+
+renderFilters();
+renderEntries();
+</script>
+</body>
+</html>
