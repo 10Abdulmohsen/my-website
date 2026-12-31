@@ -87,16 +87,17 @@ nav {
   direction: ltr;
   position: relative;
 }
-.logo {
+.logo-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 21px; width: 42px; height: 42px;
+  font: 600 16px var(--font-mono); width: 42px; height: 42px;
   border-radius: 10px;
   background: var(--btn-bg);
+  color: var(--white);
   border: 1px solid var(--line);
   transition: .25s;
   flex-shrink: 0;
 }
-.logo:hover { border-color: var(--glow); transform: translateY(-2px); }
+.logo-btn:hover { border-color: var(--glow); color: var(--glow); transform: translateY(-2px); }
 
 .nav-links {
   display: flex; gap: 28px; align-items: center; justify-content: center;
@@ -110,6 +111,7 @@ nav {
 
 .nav-actions {
   display: flex; gap: 8px; align-items: center; flex-shrink: 0;
+  direction: ltr;
 }
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -156,7 +158,7 @@ nav {
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   padding: 14px 22px; border-radius: 7px; font-size: 13px; font-weight: 600;
-  transition: .25s;
+  transition: .25s; border: 0;
 }
 .btn-primary { background: var(--blue); color: #ffffff; box-shadow: 0 0 30px rgba(27, 68, 255, .2); }
 .btn-primary:hover { background: #3158ff; transform: translateY(-2px); }
@@ -256,7 +258,7 @@ section { padding: 90px 0; border-top: 1px solid var(--line); }
 
 /* ABOUT */
 .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
-.about-card, .feature-card {
+.about-card, .feature-card, .contact-card {
   background: var(--card-bg);
   border: 1px solid var(--line); border-radius: 12px; padding: 32px;
   box-shadow: var(--card-shadow);
@@ -317,6 +319,20 @@ section { padding: 90px 0; border-top: 1px solid var(--line); }
   font: 13px var(--font-mono); min-width: 0;
 }
 
+/* CONTACT */
+.contact-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.contact-email {
+  font: 15px var(--font-mono);
+  color: var(--glow);
+}
+.contact-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
 /* FOOTER */
 footer {
   padding: 36px 0;
@@ -363,7 +379,8 @@ body.ar .feature-card,
 body.ar .feature-card h3,
 body.ar .feature-card p,
 body.ar .stat,
-body.ar .stat span {
+body.ar .stat span,
+body.ar .contact-card {
   direction: rtl;
   text-align: right;
 }
@@ -397,8 +414,9 @@ body.ar .stat b { align-self: flex-start; }
 }
 @media (max-width: 520px) {
   .container { width: min(100% - 32px, 1160px); }
-  nav { height: 68px; gap: 10px; }
+  nav { height: 68px; gap: 10px; grid-template-columns: auto 1fr; }
   .nav-links { top: 68px; }
+  .nav-actions { justify-self: end; }
   .hero { padding-top: 45px; }
   .hero h1 { font-size: 44px; letter-spacing: -1.5px; }
   .hero-desc { font-size: 14.5px; }
@@ -418,14 +436,14 @@ body.ar .stat b { align-self: flex-start; }
 <header class="nav-wrap">
   <div class="container">
     <nav>
-      <a class="logo" href="#" aria-label="Home">🚀</a>
+      <button class="logo-btn" id="cmdJumpBtn" aria-label="Jump to terminal" title="Terminal">⌘</button>
 
       <div class="nav-links" id="navLinks">
         <a href="#about" data-en="Mindset" data-ar="المنهجية">Mindset</a>
         <a href="#strengths" data-en="Strengths" data-ar="ما أُتقنه">Strengths</a>
         <a href="#archive" data-en="Archive" data-ar="الأثر الرقمي">Archive</a>
         <a href="log.html" data-en="Log" data-ar="سِجل">Log</a>
-        <a href="#terminal" data-en="Terminal" data-ar="الطرفية">Terminal</a>
+        <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
       </div>
 
       <div class="nav-actions">
@@ -605,6 +623,29 @@ Type "help" to see available commands.</div>
     </div>
   </div>
 </section>
+
+<section id="contact">
+  <div class="section-top">
+    <div class="section-heading">
+      <div class="section-index">05 / CONTACT</div>
+      <h2 class="section-title" data-en="Direct contact." data-ar="تواصل مباشر.">Direct contact.</h2>
+    </div>
+    <p class="section-sub" data-en="For technical notes, collaboration, or feedback." data-ar="للملاحظات التقنية أو التعاون أو الاستفسارات.">
+      For technical notes, collaboration, or feedback.
+    </p>
+  </div>
+
+  <div class="contact-card">
+    <div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:6px" data-en="Email" data-ar="البريد الإلكتروني">Email</div>
+      <a class="contact-email" href="mailto:hello@example.com">hello@example.com</a>
+    </div>
+    <div class="contact-actions">
+      <button class="btn btn-outline" id="copyEmailBtn" data-en="Copy email" data-ar="نسخ البريد">Copy email</button>
+      <a class="btn btn-primary" href="mailto:hello@example.com" data-en="Send email ↗" data-ar="إرسال رسالة ↗">Send email ↗</a>
+    </div>
+  </div>
+</section>
 </main>
 </div>
 
@@ -617,6 +658,7 @@ Type "help" to see available commands.</div>
       <div class="footer-center">© 2026 — 🚀 BUILT WITH CLARITY</div>
       <div class="footer-right">
         <a href="log.html">LOG ↗</a>
+        <a href="#contact">CONTACT</a>
         <a href="#">↑ TOP</a>
       </div>
     </div>
@@ -629,6 +671,8 @@ const themeColorMeta = document.getElementById('themeColorMeta');
 const langBtn = document.getElementById('langBtn');
 const menuBtn = document.getElementById('menuBtn');
 const navLinks = document.getElementById('navLinks');
+const cmdJumpBtn = document.getElementById('cmdJumpBtn');
+const copyEmailBtn = document.getElementById('copyEmailBtn');
 
 const sunIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`;
 const moonIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`;
@@ -650,10 +694,12 @@ themeBtn.addEventListener('click', () => {
   setTheme(document.body.classList.contains('light') ? 'dark' : 'light');
 });
 
-let currentLang = 'en';
+let currentLang = localStorage.getItem('lang') ||
+  (navigator.language?.toLowerCase().startsWith('ar') ? 'ar' : 'en');
 
 function setLanguage(lang) {
   currentLang = lang;
+  localStorage.setItem('lang', lang);
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.body.classList.toggle('ar', lang === 'ar');
@@ -665,6 +711,7 @@ function setLanguage(lang) {
   document.getElementById('terminal-command').placeholder =
     lang === 'en' ? 'Type a command...' : 'اكتب أمراً...';
 }
+setLanguage(currentLang);
 
 langBtn.addEventListener('click', () => {
   setLanguage(currentLang === 'en' ? 'ar' : 'en');
@@ -689,6 +736,18 @@ const commandInput = document.getElementById('terminal-command');
 const output = document.getElementById('terminal-output');
 const terminalBody = document.getElementById('terminal-body');
 
+cmdJumpBtn.addEventListener('click', () => {
+  document.getElementById('terminal').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => commandInput.focus(), 350);
+});
+
+copyEmailBtn.addEventListener('click', () => {
+  navigator.clipboard?.writeText('hello@example.com');
+  const prev = copyEmailBtn.textContent;
+  copyEmailBtn.textContent = currentLang === 'en' ? 'Copied' : 'تم النسخ';
+  setTimeout(() => { copyEmailBtn.textContent = prev; }, 1200);
+});
+
 form.addEventListener('submit', event => {
   event.preventDefault();
   const command = commandInput.value.trim().toLowerCase();
@@ -702,8 +761,8 @@ form.addEventListener('submit', event => {
 
   const commands = {
     help: currentLang === 'en'
-      ? 'Available commands: whoami, mindset, strengths, log, clear'
-      : 'الأوامر المتاحة: whoami, mindset, strengths, log, clear',
+      ? 'Available commands: whoami, mindset, strengths, log, contact, clear'
+      : 'الأوامر المتاحة: whoami, mindset, strengths, log, contact, clear',
     whoami: 'Abdulmohsen — Builder & Systems Thinker.',
     mindset: currentLang === 'en'
       ? 'Understand deeply. Build simply. Document everything.'
@@ -711,6 +770,7 @@ form.addEventListener('submit', event => {
     strengths: currentLang === 'en'
       ? 'Breaking complexity / Practical building / Structured knowledge'
       : 'تفكيك التعقيد / البناء العملي / بناء الأنظمة والمراجع',
+    contact: 'hello@example.com',
     log: currentLang === 'en'
       ? 'Opening Log (log.html)...'
       : 'جاري فتح سِجل (log.html)...'
